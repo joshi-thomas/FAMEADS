@@ -1054,11 +1054,11 @@ ul {
   padding: 140px 0 200px;
   background-color: var(--color-off-white);
   background-repeat: no-repeat;
-  background-size: cover;
+  background-size: contain;
   background-position: center;
   text-align: center;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .page-hero::before {
