@@ -1051,14 +1051,22 @@ ul {
    ============================================ */
 .page-hero {
   margin-top: var(--navbar-height);
-  padding: 140px 0 200px;
+  padding: 0;
   background-color: var(--color-off-white);
-  background-repeat: no-repeat;
-  background-size: contain;
-  background-position: center;
   text-align: center;
   position: relative;
-  overflow: visible;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.page-hero-bg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+  vertical-align: top;
 }
 
 .page-hero::before {
@@ -1066,56 +1074,43 @@ ul {
   position: absolute;
   inset: 0;
   background: rgba(248, 248, 248, 0.68);
-  z-index: 0;
+  z-index: 1;
   pointer-events: none;
 }
-/* .page-hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(248, 248, 248, 0.78);
-  z-index: 0;
-  pointer-events: none;
-} */
 
 .page-hero .container {
-  position: relative;
-  z-index: 1;
-}
-
-.page-hero--about {
-  background-image: url('../images/about-bg.png');
-}
-
-.page-hero--service {
-  background-image: url('../images/service-bg.jpeg');
-}
-
-.page-hero--portfolio {
-  background-image: url('../images/portfolio-bg.png');
-}
-
-.page-hero--blog {
-  background-image: url('../images/portfolio-bg.png');
-}
-
-.page-hero--contact {
-  background-image: url('../images/portfolio-bg.png');
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: 100%;
+  line-height: normal;
+  padding: clamp(0.75rem, 3.5vw, 2rem) clamp(1rem, 4vw, 1.5rem);
+  box-sizing: border-box;
 }
 
 .page-hero h1 {
-  font-size: clamp(2rem, 5vw, 3rem);
+  font-size: clamp(1.35rem, 4.8vw, 3rem);
   font-weight: 700;
   color: var(--color-black);
   letter-spacing: -0.02em;
-  /* margin-bottom: 16px; */
+  margin: 0 0 clamp(0.4rem, 1.2vw, 1rem);
+  line-height: 1.15;
 }
 
 .page-hero p {
-  font-size: 1.05rem;
+  font-size: clamp(0.8rem, 1.9vw, 1.05rem);
   color: var(--color-text-light);
-  max-width: 600px;
+  max-width: min(37.5rem, 92%);
   margin: 0 auto;
+  line-height: 1.55;
+}
+
+.page-hero .page-hero-eyebrow {
+  font-size: clamp(0.62rem, 1.3vw, 0.75rem);
+  letter-spacing: clamp(0.08em, 0.2vw, 0.14em);
+  margin-bottom: clamp(0.4rem, 1.2vw, 0.75rem);
 }
 
 /* ============================================
