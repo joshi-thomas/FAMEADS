@@ -1061,14 +1061,14 @@ ul {
   overflow: hidden;
 }
 
-.page-hero::before {
+/* .page-hero::before {
   content: '';
   position: absolute;
   inset: 0;
   background: rgba(248, 248, 248, 0.78);
   z-index: 0;
   pointer-events: none;
-}
+} */
 
 .page-hero .container {
   position: relative;
@@ -1088,11 +1088,11 @@ ul {
 }
 
 .page-hero--blog {
-  background-image: url('https://picsum.photos/seed/fameads-blog-hero/1600/900');
+  background-image: url('../images/portfolio-bg.png');
 }
 
 .page-hero--contact {
-  background-image: url('https://picsum.photos/seed/fameads-contact-hero/1600/900');
+  background-image: url('../images/portfolio-bg.png');
 }
 
 .page-hero h1 {
