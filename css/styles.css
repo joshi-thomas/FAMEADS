@@ -1069,6 +1069,29 @@ ul {
   vertical-align: top;
 }
 
+.page-hero-bg--sm {
+  display: none;
+}
+
+@media (max-width: 799px) {
+  .page-hero {
+    overflow: visible;
+  }
+
+  .page-hero-bg--lg {
+    display: none;
+  }
+
+  .page-hero-bg--sm {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+}
+
 .page-hero::before {
   content: '';
   position: absolute;
