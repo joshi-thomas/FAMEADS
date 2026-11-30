@@ -2130,7 +2130,46 @@ body.consultation-modal-open {
   }
 }
 
-@media (max-width: 768px) {
+/* @media (max-width: 869px) {
+  .nav-links {
+    gap: clamp(0.75rem, 2.4vw, 1.75rem);
+  }
+
+  .nav-links li {
+    font-size: clamp(0.7rem, 1.4vw, 0.875rem);
+  }
+
+  .nav-links a {
+    font-size: clamp(0.7rem, 1.4vw, 0.875rem);
+  }
+
+  .nav-cta {
+    padding: clamp(0.4rem, 0.9vw, 0.625rem) clamp(0.7rem, 1.5vw, 1.125rem);
+    font-size: clamp(0.65rem, 1.2vw, 0.75rem);
+  }
+} */
+
+
+@media (max-width: 869px) {
+  .nav-links {
+    gap: clamp(0.85rem, 2.6vw, 1.85rem);
+  }
+
+  .nav-links li {
+    font-size: clamp(0.75rem, 1.5vw, 0.925rem);
+  }
+
+  .nav-links a {
+    font-size: clamp(0.75rem, 1.5vw, 0.925rem);
+  }
+
+  .nav-cta {
+    padding: clamp(0.45rem, 1vw, 0.675rem) clamp(0.75rem, 1.6vw, 1.2rem);
+    font-size: clamp(0.7rem, 1.3vw, 0.8rem);
+  }
+}
+
+@media (max-width: 800px) {
   .section {
     padding: 70px 0;
   }
