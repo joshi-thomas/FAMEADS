@@ -1061,6 +1061,14 @@ ul {
   overflow: hidden;
 }
 
+.page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(248, 248, 248, 0.68);
+  z-index: 0;
+  pointer-events: none;
+}
 /* .page-hero::before {
   content: '';
   position: absolute;
@@ -1100,7 +1108,7 @@ ul {
   font-weight: 700;
   color: var(--color-black);
   letter-spacing: -0.02em;
-  margin-bottom: 16px;
+  /* margin-bottom: 16px; */
 }
 
 .page-hero p {
