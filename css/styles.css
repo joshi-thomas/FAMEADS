@@ -1052,17 +1052,48 @@ ul {
 .page-hero {
   margin-top: var(--navbar-height);
   padding: 140px 0 200px;
-  background: var(--color-off-white);
-/* background-image: url(../images/bg2.png);
-background-repeat: no-repeat;
-background-size: cover;
-background-position: center;
-filter: grayscale(1); */
+  background-color: var(--color-off-white);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
   text-align: center;
+  position: relative;
+  overflow: hidden;
 }
-/* .page-hero:hover {
-  filter: grayscale(0);
-} */
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(248, 248, 248, 0.78);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.page-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.page-hero--about {
+  background-image: url('../images/about-bg.png');
+}
+
+.page-hero--service {
+  background-image: url('../images/service-bg.jpeg');
+}
+
+.page-hero--portfolio {
+  background-image: url('../images/portfolio-bg.png');
+}
+
+.page-hero--blog {
+  background-image: url('https://picsum.photos/seed/fameads-blog-hero/1600/900');
+}
+
+.page-hero--contact {
+  background-image: url('https://picsum.photos/seed/fameads-contact-hero/1600/900');
+}
 
 .page-hero h1 {
   font-size: clamp(2rem, 5vw, 3rem);
