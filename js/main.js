@@ -20,14 +20,22 @@ function initNavbar() {
 
   if (!toggle || !navLinks) return;
 
+  const setMenuState = (isOpen) => {
+    navLinks.classList.toggle('open', isOpen);
+    toggle.classList.toggle('active', isOpen);
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.setAttribute(
+      'aria-label',
+      isOpen ? 'Close navigation menu' : 'Toggle navigation menu'
+    );
+  };
+
   const closeMenu = () => {
-    navLinks.classList.remove('open');
-    toggle.classList.remove('active');
+    setMenuState(false);
   };
 
   toggle.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
-    toggle.classList.toggle('active');
+    setMenuState(!navLinks.classList.contains('open'));
   });
 
   navLinks.querySelectorAll('a, [data-consultation-open]').forEach((item) => {

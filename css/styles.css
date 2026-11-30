@@ -230,8 +230,12 @@ ul {
 
 .nav-toggle {
   display: none;
+  position: relative;
+  width: 32px;
+  height: 26px;
   flex-direction: column;
-  gap: 5px;
+  justify-content: center;
+  align-items: center;
   background: none;
   border: none;
   cursor: pointer;
@@ -240,10 +244,38 @@ ul {
 
 .nav-toggle span {
   display: block;
+  position: absolute;
+  left: 4px;
   width: 24px;
   height: 2px;
   background: var(--color-black);
-  transition: all 0.3s ease;
+  transition: transform 0.3s ease, opacity 0.3s ease, top 0.3s ease;
+}
+
+.nav-toggle span:nth-child(1) {
+  top: 7px;
+}
+
+.nav-toggle span:nth-child(2) {
+  top: 12px;
+}
+
+.nav-toggle span:nth-child(3) {
+  top: 17px;
+}
+
+.nav-toggle.active span:nth-child(1) {
+  top: 12px;
+  transform: rotate(45deg);
+}
+
+.nav-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.active span:nth-child(3) {
+  top: 12px;
+  transform: rotate(-45deg);
 }
 
 /* ============================================
