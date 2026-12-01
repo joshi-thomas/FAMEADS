@@ -704,12 +704,13 @@ ul {
   margin-right: var(--banner-logo-gap);
   object-fit: contain;
   opacity: 1;
-  filter: none;
-  border-radius: 10px;
-  background: var(--color-white);
+  /* filter: none; */
+  filter: grayscale(1);
+  /* border-radius: 10px;
+  background: var(--color-white); */
   padding: 16px 22px;
-  border: 1px solid rgba(0, 0, 0, 0.04);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  /* border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); */
 }
 
 @keyframes bannerLogoScroll {
