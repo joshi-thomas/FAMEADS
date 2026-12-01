@@ -1871,13 +1871,13 @@ body.consultation-modal-open {
   height: 56px;
   border-radius: 50%;
   border: none;
-  background: #25d366;
+  background: #0a0a0a;
   color: var(--color-white);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
+  /* box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4); */
   transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
 }
 
@@ -1888,7 +1888,7 @@ body.consultation-modal-open {
 
 .wa-float:hover {
   transform: scale(1.06);
-  box-shadow: 0 8px 28px rgba(37, 211, 102, 0.5);
+  /* box-shadow: 0 8px 28px rgba(37, 211, 102, 0.5); */
   background: #1ebe57;
 }
 
