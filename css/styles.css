@@ -1135,7 +1135,7 @@ ul {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(248, 248, 248, 0.68);
+  background: rgba(0, 0, 0, 0.82);
   z-index: 1;
   pointer-events: none;
 }
@@ -1150,12 +1150,13 @@ ul {
   line-height: normal;
   padding: clamp(0.75rem, 3.5vw, 2rem) clamp(1rem, 4vw, 1.5rem);
   box-sizing: border-box;
+  color: var(--color-white);
 }
 
 .page-hero h1 {
   font-size: clamp(1.35rem, 4.8vw, 3rem);
   font-weight: 700;
-  color: var(--color-black);
+  color: var(--color-white);
   letter-spacing: -0.02em;
   margin: 0 0 clamp(0.4rem, 1.2vw, 1rem);
   line-height: 1.15;
@@ -1163,7 +1164,7 @@ ul {
 
 .page-hero p {
   font-size: clamp(0.8rem, 1.9vw, 1.05rem);
-  color: var(--color-text-light);
+  color: var(--color-white);
   max-width: min(37.5rem, 92%);
   margin: 0 auto;
   line-height: 1.55;
@@ -1173,6 +1174,7 @@ ul {
   font-size: clamp(0.62rem, 1.3vw, 0.75rem);
   letter-spacing: clamp(0.08em, 0.2vw, 0.14em);
   margin-bottom: clamp(0.4rem, 1.2vw, 0.75rem);
+  color: var(--color-white);
 }
 
 /* ============================================
