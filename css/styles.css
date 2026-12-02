@@ -1112,6 +1112,11 @@ ul {
 }
 
 @media (min-width: 1537px) {
+  .page-hero--about,
+  .page-hero--service {
+    max-height: none;
+  }
+
   .page-hero--about .page-hero-bg--lg,
   .page-hero--service .page-hero-bg--lg {
     display: none;
@@ -1120,10 +1125,10 @@ ul {
   .page-hero--about .page-hero-bg--xl,
   .page-hero--service .page-hero-bg--xl {
     display: block;
-    width: auto;
+    width: 100%;
     max-width: 100%;
     height: auto;
-    max-height: 287px;
+    max-height: none;
     margin-inline: auto;
     object-fit: contain;
     object-position: center;
