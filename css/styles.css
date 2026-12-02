@@ -1085,6 +1085,7 @@ ul {
 .page-hero {
   margin-top: var(--navbar-height);
   padding: 0;
+  max-height: 287px;
   background-color: var(--color-off-white);
   text-align: center;
   position: relative;
@@ -1094,9 +1095,11 @@ ul {
 
 .page-hero-bg {
   display: block;
-  width: 100%;
-  height: auto;
+  width: auto;
   max-width: 100%;
+  height: auto;
+  max-height: 287px;
+  margin-inline: auto;
   object-fit: contain;
   object-position: center;
   vertical-align: top;
@@ -1108,7 +1111,8 @@ ul {
 
 @media (max-width: 799px) {
   .page-hero {
-    overflow: visible;
+    max-height: 287px;
+    overflow: hidden;
   }
 
   .page-hero-bg--lg {
@@ -1117,9 +1121,11 @@ ul {
 
   .page-hero-bg--sm {
     display: block;
-    width: 100%;
-    height: auto;
+    width: auto;
     max-width: 100%;
+    height: auto;
+    max-height: 287px;
+    margin-inline: auto;
     object-fit: contain;
     object-position: center;
   }
