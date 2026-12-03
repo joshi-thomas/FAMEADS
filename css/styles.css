@@ -2,7 +2,78 @@
    Fameads Creative Agency — Global Styles
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+/* ---- Local Fonts ---- */
+@font-face {
+  font-family: 'Abril Fatface';
+  src: url('../fonts/abril/AbrilFatface-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lato';
+  src: url('../fonts/lato/Lato-Thin.ttf') format('truetype');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lato';
+  src: url('../fonts/lato/Lato-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lato';
+  src: url('../fonts/lato/Lato-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lato';
+  src: url('../fonts/lato/Lato-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lato';
+  src: url('../fonts/lato/Lato-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lato';
+  src: url('../fonts/lato/Lato-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Raleway';
+  src: url('../fonts/raleway/Raleway-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Raleway';
+  src: url('../fonts/raleway/Raleway-Italic-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
 
 :root {
   --color-black: #0a0a0a;
@@ -13,6 +84,9 @@
   --color-dark-gray: #4a4a4a;
   --color-text: #2a2a2a;
   --color-text-light: #6a6a6a;
+  --font-headline: 'Abril Fatface', Georgia, 'Times New Roman', serif;
+  --font-subheading: 'Lato', Helvetica, Arial, sans-serif;
+  --font-paragraph: 'Raleway', Helvetica, Arial, sans-serif;
   --navbar-height: 72px;
   --hero-gap: 100px;
   --hero-side-spacing: clamp(20px, 6vw, 100px);
@@ -36,11 +110,56 @@ html {
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-paragraph);
   color: var(--color-text);
   background-color: var(--color-white);
   line-height: 1.6;
   overflow-x: hidden;
+}
+
+h1,
+.hero-content h1,
+.page-hero h1,
+.banner-title {
+  font-family: var(--font-headline);
+  font-weight: 400;
+}
+
+h2,
+h3,
+h4,
+.section-header h2,
+.about-home-text h2,
+.about-home-why h3,
+.service-card h3,
+.banner-clients-heading,
+.banner-eyebrow,
+.banner-subtitle,
+.contact-info h2,
+.contact-form h2,
+.service-detail h2,
+.footer-col h4,
+.navbar-logo,
+.nav-links a,
+.btn {
+  font-family: var(--font-subheading);
+}
+
+p,
+li,
+.section-header p,
+.about-home-text p,
+.service-card p,
+.service-detail .service-subtitle,
+.footer-tagline,
+.contact-info-item p,
+label,
+input,
+select,
+textarea,
+.form-group,
+.tagline {
+  font-family: var(--font-paragraph);
 }
 
 a {
