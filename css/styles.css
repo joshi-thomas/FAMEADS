@@ -942,15 +942,33 @@ ul {
 }
 
 .service-icon {
-  width: 48px;
-  height: 48px;
+  position: relative;
+  width: 58px;
+  height: 58px;
   margin-bottom: 24px;
-  color: var(--color-black);
+  isolation: isolate;
 }
 
-.service-icon svg {
+.service-icon img {
   width: 100%;
   height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.service-icon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #2F643F;
+  mix-blend-mode: lighten;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.service-card:hover .service-icon::after {
+  opacity: 1;
 }
 
 .service-card h3 {
