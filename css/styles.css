@@ -1822,6 +1822,61 @@ ul {
   color: var(--color-text-light);
 }
 
+/* ---- Team Members ---- */
+.team_members {
+  padding: 80px 0;
+  background: var(--color-off-white);
+}
+
+.team-members-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  margin-top: 40px;
+}
+
+.team-member-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-light-gray);
+  padding: 24px 20px 28px;
+  text-align: center;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.team-member-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card);
+}
+
+.team-member-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 20px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.team-member-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.team-member-card h3 {
+  font-family: var(--font-subheading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-black);
+  margin-bottom: 6px;
+}
+
+.team-member-role {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  letter-spacing: 0.02em;
+}
+
 /* ============================================
    Service Page
    ============================================ */
@@ -2472,6 +2527,10 @@ body.consultation-modal-open {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .team-members-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .service-detail-grid {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -2662,6 +2721,13 @@ body.consultation-modal-open {
 
   .process-steps {
     grid-template-columns: 1fr;
+  }
+
+  .team-members-grid {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .contact-form {
