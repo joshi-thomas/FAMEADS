@@ -284,8 +284,9 @@ ul {
 }
 
 .btn:hover {
-  background: transparent;
-  color: var(--color-black);
+  background-color: #2F643F;
+  border-color: #2F643F;
+  color: var(--color-white);
 }
 
 .btn-outline {
