@@ -43,11 +43,19 @@
 
 @font-face {
   font-family: 'Abril Fatface';
-  src: url('../fonts/abril/AbrilFatface-Regular.ttf') format('truetype');
-  font-weight: 400;
+  /* src: url('../fonts/abril/AbrilFatface-Regular.ttf') format('truetype'); */
+  src: url('../fonts/playfairdisplay/PlayfairDisplay-VariableFont_wght.ttf') format('truetype');
+  font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
+/* @font-face {
+  font-family: 'playfairdisplay';
+  src: url('../fonts/playfairdisplay/PlayfairDisplay-VariableFont_wght.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+} */
 
 @font-face {
   font-family: 'Lato';
@@ -613,6 +621,11 @@ ul {
   height: 8px;
   background: var(--color-black);
   border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+
+.about-home-why ul li:hover::before {
+  background-color: #2F643F;
 }
 
 /* ============================================
