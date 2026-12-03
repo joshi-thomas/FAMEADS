@@ -411,12 +411,59 @@ function initBackToTop() {
   });
 }
 
-/* ---- Scroll Reveal for About Chronicles ---- */
+/* ---- Scroll Reveal Animations (site-wide) ---- */
+function prepareScrollRevealTargets() {
+  const autoTargets = [
+    { selector: '.section-header', type: 'reveal-up' },
+    { selector: '.about-home-text', type: 'reveal-left' },
+    { selector: '.about-home-image', type: 'reveal-right' },
+    { selector: '.about-home-why', type: 'reveal-up' },
+    { selector: '.banner-lead', type: 'reveal-fade' },
+    { selector: '.banner-section', type: 'reveal-up' },
+    { selector: '.service-card', type: 'reveal-up', stagger: true },
+    { selector: '.bento-item', type: 'reveal-zoom', stagger: true },
+    { selector: '.blog-card', type: 'reveal-up', stagger: true },
+    { selector: '.service-detail', type: 'reveal-up', stagger: true },
+    { selector: '.contact-info', type: 'reveal-left' },
+    { selector: '.contact-form', type: 'reveal-right' },
+    { selector: '.process-step', type: 'reveal-up', stagger: true },
+    { selector: '.about-content', type: 'reveal-up' },
+    { selector: '.about-content-image', type: 'reveal-zoom' },
+    { selector: '.chronicle-intro', type: 'reveal-up' },
+    { selector: '.chronicle-pillar', type: 'reveal-up', stagger: true },
+    { selector: '.odyssey-layout', type: 'reveal-up' },
+    { selector: '.chronicles-close-grid', type: 'reveal-up' },
+    { selector: '.portfolio-grid > *', type: 'reveal-zoom', stagger: true },
+    { selector: '.blog-grid > *', type: 'reveal-up', stagger: true },
+    { selector: '.footer-col', type: 'reveal-up', stagger: true },
+  ];
+
+  autoTargets.forEach(({ selector, type, stagger }) => {
+    const nodes = document.querySelectorAll(selector);
+    nodes.forEach((el, index) => {
+      if (el.closest('.navbar, .consultation-modal, .wa-widget, .back-to-top, .page-hero')) {
+        return;
+      }
+
+      el.classList.add('reveal');
+      if (type) el.classList.add(type);
+
+      if (stagger) {
+        const delayClass = `reveal-delay-${(index % 5) + 1}`;
+        el.classList.add(delayClass);
+      }
+    });
+  });
+}
+
 function initScrollReveal() {
+  prepareScrollRevealTargets();
+
   const elements = document.querySelectorAll('.reveal');
   if (!elements.length) return;
 
-  if (!('IntersectionObserver' in window)) {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window)) {
     elements.forEach((el) => el.classList.add('is-visible'));
     return;
   }
@@ -426,12 +473,19 @@ function initScrollReveal() {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
+        } else {
+          entry.target.classList.remove('is-visible');
         }
       });
     },
-    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    { threshold: 0.14, rootMargin: '0px 0px -8% 0px' }
   );
 
-  elements.forEach((el) => observer.observe(el));
+  elements.forEach((el) => {
+    observer.observe(el);
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92 && rect.bottom > 40) {
+      el.classList.add('is-visible');
+    }
+  });
 }
