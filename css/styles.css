@@ -295,7 +295,10 @@ ul {
 }
 
 .btn-outline:hover {
-  background: var(--color-black);
+  /* background: var(--color-black);
+  color: var(--color-white); */
+  background-color: #2F643F;
+  border-color: #2F643F;
   color: var(--color-white);
 }
 
