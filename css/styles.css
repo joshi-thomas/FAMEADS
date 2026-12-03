@@ -701,7 +701,7 @@ ul {
 
 .banner-section {
   width: 100%;
-  min-height: 240px;
+  min-height: 0;
   height: auto;
   position: relative;
   z-index: 1;
@@ -712,13 +712,13 @@ ul {
 
 .banner-inner {
   width: 100%;
-  min-height: 240px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 32px;
-  padding: 28px 0 56px;
+  gap: 16px;
+  padding: 16px 0 24px;
   background: transparent;
   position: relative;
   z-index: 1;
@@ -730,11 +730,11 @@ ul {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 14px;
   margin: 0;
   padding: 0 24px;
   /* font-size: clamp(1.05rem, 2.2vw, 1.45rem); */
-  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-black);
@@ -762,7 +762,7 @@ ul {
   position: relative;
   display: inline-block;
   font-weight: 700;
-  padding-bottom: 8px;
+  padding-bottom: 6px;
 }
 
 .banner-clients-accent {
@@ -770,7 +770,7 @@ ul {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 3px;
+  height: 2px;
   background: var(--banner-accent);
   border-radius: 2px;
 }
@@ -817,21 +817,21 @@ ul {
 }
 
 .banner-logos-track {
-  --banner-logo-gap: 28px;
+  --banner-logo-gap: 20px;
   display: flex;
   align-items: center;
   width: max-content;
   animation: bannerLogoScroll 35s linear infinite;
-  padding: 12px 0 18px;
+  padding: 6px 0 10px;
   transform: translate3d(0, 0, 0);
 }
 
 .banner-logos-track img {
   flex-shrink: 0;
   box-sizing: border-box;
-  width: calc((100vw - (4 * var(--banner-logo-gap))) / 5);
+  /* width: calc((100vw - (4 * var(--banner-logo-gap))) / 5); */
   max-width: none;
-  height: 120px;
+  height: 72px;
   margin-right: var(--banner-logo-gap);
   object-fit: contain;
   opacity: 1;
@@ -839,7 +839,7 @@ ul {
   filter: grayscale(1);
   /* border-radius: 10px;
   background: var(--color-white); */
-  padding: 16px 22px;
+  padding: 8px 12px;
   /* border: 1px solid rgba(0, 0, 0, 0.04);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); */
 }
@@ -2558,16 +2558,16 @@ body.consultation-modal-open {
 
   .banner-section,
   .banner-inner {
-    min-height: 200px;
+    min-height: 0;
   }
 
   .banner-inner {
-    gap: 22px;
-    padding: 20px 0 40px;
+    gap: 12px;
+    padding: 12px 0 20px;
   }
 
   .banner-clients-heading {
-    gap: 12px;
+    gap: 10px;
     letter-spacing: 0.12em;
   }
 
@@ -2577,24 +2577,23 @@ body.consultation-modal-open {
   }
 
   .banner-logos-track {
-    --banner-logo-gap: 16px;
+    --banner-logo-gap: 14px;
   }
 
   .banner-logos-track img {
-    height: 84px;
-    padding: 12px 14px;
-    border-radius: 8px;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.07);
+    height: 56px;
+    padding: 6px 8px;
   }
 }
 
 @media (max-width: 499px) {
   .banner-logos-track {
-    --banner-logo-gap: 14px;
+    --banner-logo-gap: 12px;
   }
 
   .banner-logos-track img {
-    padding: 8px 12px;
+    height: 52px;
+    padding: 4px 6px;
   }
 }
 
@@ -2608,12 +2607,17 @@ body.consultation-modal-open {
     font-size: 0.8rem;
   }
 
+  .banner-inner {
+    gap: 10px;
+    padding: 10px 0 16px;
+  }
+
   .banner-logos-track {
-    --banner-logo-gap: 12px;
+    --banner-logo-gap: 10px;
   }
 
   .banner-logos-track img {
-    /* height: 112px; */
-    padding: 6px 8px;
+    height: 48px;
+    padding: 4px 6px;
   }
 }
