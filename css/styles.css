@@ -1243,17 +1243,26 @@ ul {
 
 @media (min-width: 1537px) {
   .page-hero--about,
-  .page-hero--service {
+  .page-hero--service,
+  .page-hero--portfolio,
+  .page-hero--blog,
+  .page-hero--contact {
     max-height: none;
   }
 
   .page-hero--about .page-hero-bg--lg,
-  .page-hero--service .page-hero-bg--lg {
+  .page-hero--service .page-hero-bg--lg,
+  .page-hero--portfolio .page-hero-bg--lg,
+  .page-hero--blog .page-hero-bg--lg,
+  .page-hero--contact .page-hero-bg--lg {
     display: none;
   }
 
   .page-hero--about .page-hero-bg--xl,
-  .page-hero--service .page-hero-bg--xl {
+  .page-hero--service .page-hero-bg--xl,
+  .page-hero--portfolio .page-hero-bg--xl,
+  .page-hero--blog .page-hero-bg--xl,
+  .page-hero--contact .page-hero-bg--xl {
     display: block;
     width: 100%;
     max-width: 100%;
