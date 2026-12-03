@@ -3,6 +3,44 @@
    ============================================ */
 
 /* ---- Local Fonts ---- */
+
+/* Numerals only — Inter applied solely to digits via unicode-range */
+@font-face {
+  font-family: 'Site Numerals';
+  src: url('../fonts/inter/Inter-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0030-0039, U+002B, U+002C, U+002D, U+002E, U+002F, U+003A, U+0025, U+0028, U+0029;
+}
+
+@font-face {
+  font-family: 'Site Numerals';
+  src: url('../fonts/inter/Inter-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0030-0039, U+002B, U+002C, U+002D, U+002E, U+002F, U+003A, U+0025, U+0028, U+0029;
+}
+
+@font-face {
+  font-family: 'Site Numerals';
+  src: url('../fonts/inter/Inter-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0030-0039, U+002B, U+002C, U+002D, U+002E, U+002F, U+003A, U+0025, U+0028, U+0029;
+}
+
+@font-face {
+  font-family: 'Site Numerals';
+  src: url('../fonts/inter/Inter-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0030-0039, U+002B, U+002C, U+002D, U+002E, U+002F, U+003A, U+0025, U+0028, U+0029;
+}
+
 @font-face {
   font-family: 'Abril Fatface';
   src: url('../fonts/abril/AbrilFatface-Regular.ttf') format('truetype');
@@ -84,9 +122,10 @@
   --color-dark-gray: #4a4a4a;
   --color-text: #2a2a2a;
   --color-text-light: #6a6a6a;
-  --font-headline: 'Abril Fatface', Georgia, 'Times New Roman', serif;
-  --font-subheading: 'Lato', Helvetica, Arial, sans-serif;
-  --font-paragraph: 'Raleway', Helvetica, Arial, sans-serif;
+  --font-numbers: 'Site Numerals';
+  --font-headline: var(--font-numbers), 'Abril Fatface', Georgia, 'Times New Roman', serif;
+  --font-subheading: var(--font-numbers), 'Lato', Helvetica, Arial, sans-serif;
+  --font-paragraph: var(--font-numbers), 'Raleway', Helvetica, Arial, sans-serif;
   --navbar-height: 72px;
   --hero-gap: 100px;
   --hero-side-spacing: clamp(20px, 6vw, 100px);
@@ -115,6 +154,7 @@ body {
   background-color: var(--color-white);
   line-height: 1.6;
   overflow-x: hidden;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 h1,
