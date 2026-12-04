@@ -1667,6 +1667,11 @@ ul {
   border-radius: 50%;
   background: var(--color-black);
   box-shadow: 0 0 0 4px var(--color-white);
+  transition: background-color 0.3s ease;
+}
+
+.odyssey-milestone:hover::before {
+  background-color: #2F643F;
 }
 
 .about-section:nth-child(even) .odyssey-milestone::before {
@@ -1941,6 +1946,11 @@ ul {
   height: 8px;
   background: var(--color-black);
   border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+
+.service-detail-grid ul li:hover::before {
+  background-color: #2F643F;
 }
 
 /* ============================================
