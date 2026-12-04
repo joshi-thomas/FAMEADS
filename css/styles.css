@@ -1554,11 +1554,17 @@ ul {
   height: 40px;
   margin-bottom: 20px;
   color: var(--color-black);
+  transition: color 0.35s ease;
 }
 
 .chronicle-pillar-icon svg {
   width: 100%;
   height: 100%;
+  display: block;
+}
+
+.chronicle-pillar:hover .chronicle-pillar-icon {
+  color: #2F643F;
 }
 
 .chronicle-pillar-num {
