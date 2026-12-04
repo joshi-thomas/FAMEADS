@@ -44,7 +44,8 @@
 @font-face {
   font-family: 'Abril Fatface';
   /* src: url('../fonts/abril/AbrilFatface-Regular.ttf') format('truetype'); */
-  src: url('../fonts/playfairdisplay/PlayfairDisplay-VariableFont_wght.ttf') format('truetype');
+  /* src: url('../fonts/playfairdisplay/PlayfairDisplay-VariableFont_wght.ttf') format('truetype'); */
+  src: url('../fonts/dmserif/DMSerifDisplay-Regular.ttf') format('truetype');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
