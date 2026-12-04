@@ -1977,14 +1977,24 @@ ul {
   display: flex;
   gap: 16px;
   margin-bottom: 28px;
+  align-items: flex-start;
 }
 
 .contact-info-item svg {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
+  padding: 10px;
+  box-sizing: content-box;
   flex-shrink: 0;
   color: var(--color-black);
-  margin-top: 2px;
+  background-color: transparent;
+  border-radius: 50%;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.contact-info-item:hover svg {
+  background-color: #2F643F;
+  color: var(--color-white);
 }
 
 .contact-info-item h4 {
