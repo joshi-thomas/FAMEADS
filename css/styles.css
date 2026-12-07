@@ -50,6 +50,7 @@
   font-style: normal;
   font-display: swap;
 }
+
 /* @font-face {
   font-family: 'playfairdisplay';
   src: url('../fonts/playfairdisplay/PlayfairDisplay-VariableFont_wght.ttf') format('truetype');
@@ -505,11 +506,9 @@ ul {
   right: 0;
   width: 100%;
   border-radius: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.15) 0%,
-    rgba(0, 0, 0, 0.45) 100%
-  );
+  background: linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.15) 0%,
+      rgba(0, 0, 0, 0.45) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -664,11 +663,9 @@ ul {
   width: 120%;
   height: 180px;
   opacity: 0.55;
-  background: radial-gradient(
-    ellipse 70% 100% at 50% 100%,
-    rgba(190, 190, 190, 0.45) 0%,
-    transparent 72%
-  );
+  background: radial-gradient(ellipse 70% 100% at 50% 100%,
+      rgba(190, 190, 190, 0.45) 0%,
+      transparent 72%);
 }
 
 .banner-wave--top {
@@ -858,20 +855,16 @@ ul {
 
 .banner-logos::before {
   left: 0;
-  background: linear-gradient(
-    to right,
-    rgba(247, 247, 247, 0.95) 0%,
-    rgba(247, 247, 247, 0) 100%
-  );
+  background: linear-gradient(to right,
+      rgba(247, 247, 247, 0.95) 0%,
+      rgba(247, 247, 247, 0) 100%);
 }
 
 .banner-logos::after {
   right: 0;
-  background: linear-gradient(
-    to left,
-    rgba(247, 247, 247, 0.95) 0%,
-    rgba(247, 247, 247, 0) 100%
-  );
+  background: linear-gradient(to left,
+      rgba(247, 247, 247, 0.95) 0%,
+      rgba(247, 247, 247, 0) 100%);
 }
 
 .banner-logos-track {
@@ -906,6 +899,7 @@ ul {
   from {
     transform: translate3d(0, 0, 0);
   }
+
   to {
     transform: translate3d(-50%, 0, 0);
   }
@@ -1318,12 +1312,17 @@ ul {
 }
 
 @media (min-width: 1537px) {
+
   .page-hero--about,
   .page-hero--service,
   .page-hero--portfolio,
-  .page-hero--blog,
-  .page-hero--contact {
+  .page-hero--blog {
     max-height: none;
+  }
+
+  .page-hero--contact {
+    max-height: 350px;
+    height: 350px;
   }
 
   .page-hero--about .page-hero-bg--lg,
@@ -1357,13 +1356,14 @@ ul {
   }
 
   .page-hero--contact {
-    max-height: none;
+    max-height: 350px;
+    height: clamp(220px, 55vw, 350px);
     overflow: hidden;
   }
 
   .page-hero--contact .contact-map {
-    min-height: 220px;
-    height: clamp(220px, 55vw, 320px);
+    height: 100%;
+    max-height: 350px;
   }
 
   .page-hero-bg--xl,
@@ -1451,7 +1451,7 @@ ul {
   direction: rtl;
 }
 
-.about-content.reverse > * {
+.about-content.reverse>* {
   direction: ltr;
 }
 
@@ -1790,17 +1790,32 @@ ul {
   transform: translate3d(0, 0, 0) scale(1);
 }
 
-.reveal-delay-1 { transition-delay: 0.08s; }
-.reveal-delay-2 { transition-delay: 0.16s; }
-.reveal-delay-3 { transition-delay: 0.24s; }
-.reveal-delay-4 { transition-delay: 0.32s; }
-.reveal-delay-5 { transition-delay: 0.4s; }
+.reveal-delay-1 {
+  transition-delay: 0.08s;
+}
+
+.reveal-delay-2 {
+  transition-delay: 0.16s;
+}
+
+.reveal-delay-3 {
+  transition-delay: 0.24s;
+}
+
+.reveal-delay-4 {
+  transition-delay: 0.32s;
+}
+
+.reveal-delay-5 {
+  transition-delay: 0.4s;
+}
 
 .chronicle-pillars .reveal:nth-child(2) {
   transition-delay: 0.12s;
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .reveal,
   .reveal-fade,
   .reveal-up,
@@ -2037,20 +2052,23 @@ ul {
 }
 
 .page-hero--contact {
-  max-height: none;
+  max-height: 350px;
+  height: 350px;
   padding: 0;
   background: var(--color-off-white);
+  overflow: hidden;
 }
 
 .page-hero--contact .contact-map {
   width: 100%;
+  height: 100%;
+  max-height: 350px;
   margin: 0;
   border: 0;
   border-radius: 0;
   background: var(--color-off-white);
   overflow: hidden;
-  min-height: 260px;
-  height: clamp(260px, 42vw, 420px);
+  min-height: 0;
   aspect-ratio: auto;
 }
 
@@ -2495,13 +2513,11 @@ body.consultation-modal-open {
   padding: 16px;
   background:
     linear-gradient(rgba(248, 248, 248, 0.92), rgba(248, 248, 248, 0.92)),
-    repeating-linear-gradient(
-      -12deg,
+    repeating-linear-gradient(-12deg,
       transparent,
       transparent 8px,
       rgba(0, 0, 0, 0.015) 8px,
-      rgba(0, 0, 0, 0.015) 16px
-    );
+      rgba(0, 0, 0, 0.015) 16px);
 }
 
 .wa-bubble {
@@ -2518,7 +2534,7 @@ body.consultation-modal-open {
   margin: 0;
 }
 
-.wa-bubble p + p {
+.wa-bubble p+p {
   margin-top: 8px;
 }
 
