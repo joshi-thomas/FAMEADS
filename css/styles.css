@@ -1975,6 +1975,7 @@ ul {
    ============================================ */
 .contact-section {
   padding: 80px 0;
+  background: var(--color-off-white);
 }
 
 .contact-grid {
@@ -2072,13 +2073,14 @@ ul {
 }
 
 .contact-form {
-  background: var(--color-off-white);
+  background: var(--color-white);
   padding: 28px 28px 24px;
   border: 1px solid var(--color-light-gray);
   display: flex;
   flex-direction: column;
   height: 100%;
   box-sizing: border-box;
+  border-radius: 9px;
 }
 
 .contact-form h2 {
@@ -2106,6 +2108,32 @@ ul {
 
 .contact-form .form-group textarea {
   min-height: 72px;
+}
+
+/* ---- Contact form inputs (off-white surface + green hover/focus) ---- */
+.contact-form .form-group input,
+.contact-form .form-group select,
+.contact-form .form-group textarea {
+  /* background: var(--color-off-white); */
+  border-color: var(--color-light-gray);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.contact-form .form-group input:hover,
+.contact-form .form-group select:hover,
+.contact-form .form-group textarea:hover {
+  /* border-color: #2F643F; */
+  /* box-shadow: 0 0 0 2px rgba(47, 100, 63, 0.12); */
+  box-shadow: 2px 2px 2px #2F643F;
+}
+
+.contact-form .form-group input:focus,
+.contact-form .form-group select:focus,
+.contact-form .form-group textarea:focus {
+  /* border-color: #2F643F; */
+  /* background: var(--color-off-white); */
+  box-shadow: 0 0 0 4px rgba(47, 100, 63, 0.12);
+  outline: none;
 }
 
 .contact-form .form-success {
