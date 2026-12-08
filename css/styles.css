@@ -1953,8 +1953,8 @@ ul {
   justify-content: center;
   gap: 8px;
   padding: 28px 22px;
-  /* background: #000000; */
-  background: #2F643F;
+  background: rgba(0, 0, 0, 0.858);
+  /* background: #2F643F; */
   color: #ffffff;
   text-align: center;
   transform: translateY(100%);
