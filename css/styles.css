@@ -883,7 +883,7 @@ ul {
   box-sizing: border-box;
   /* width: calc((100vw - (4 * var(--banner-logo-gap))) / 5); */
   max-width: none;
-  height: 72px;
+  height: 90px;
   margin-right: var(--banner-logo-gap);
   object-fit: contain;
   opacity: 1;
@@ -3040,7 +3040,7 @@ body.consultation-modal-open {
   }
 
   .banner-logos-track img {
-    height: 56px;
+    height: 70px;
     padding: 6px 8px;
   }
 }
@@ -3051,7 +3051,7 @@ body.consultation-modal-open {
   }
 
   .banner-logos-track img {
-    height: 52px;
+    height: 65px;
     padding: 4px 6px;
   }
 }
@@ -3076,7 +3076,7 @@ body.consultation-modal-open {
   }
 
   .banner-logos-track img {
-    height: 48px;
+    height: 60px;
     padding: 4px 6px;
   }
 }
