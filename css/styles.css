@@ -774,7 +774,7 @@ ul {
   justify-content: center;
   gap: 16px;
   padding: 16px 0 24px;
-  background: transparent;
+  background: #000000;
   position: relative;
   z-index: 1;
 }
@@ -807,6 +807,7 @@ ul {
   display: inline-flex;
   align-items: baseline;
   gap: 0.4em;
+  color: #FFFFFF;
 }
 
 .banner-clients-our {
@@ -853,7 +854,7 @@ ul {
   pointer-events: none;
 }
 
-.banner-logos::before {
+/* .banner-logos::before {
   left: 0;
   background: linear-gradient(to right,
       rgba(247, 247, 247, 0.95) 0%,
@@ -865,7 +866,7 @@ ul {
   background: linear-gradient(to left,
       rgba(247, 247, 247, 0.95) 0%,
       rgba(247, 247, 247, 0) 100%);
-}
+} */
 
 .banner-logos-track {
   --banner-logo-gap: 20px;
@@ -2059,7 +2060,7 @@ body:has(.page-hero--contact) main {
   box-sizing: border-box;
 }
 
-.contact-section > .container {
+.contact-section>.container {
   width: 100%;
   flex: 1 1 auto;
   display: flex;
