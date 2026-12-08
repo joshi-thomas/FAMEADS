@@ -1552,7 +1552,7 @@ ul {
   position: relative;
   padding: 40px 36px;
   background: var(--color-white);
-  border: 1px solid var(--color-light-gray);
+  /* border: 1px solid var(--color-light-gray); */
   transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
 }
 
@@ -1883,10 +1883,14 @@ ul {
 }
 
 .team-member-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   background: var(--color-white);
   border: 1px solid var(--color-light-gray);
   padding: 24px 20px 28px;
   text-align: center;
+  overflow: hidden;
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
@@ -1901,6 +1905,8 @@ ul {
   margin-bottom: 20px;
   border-radius: 4px;
   overflow: hidden;
+  position: relative;
+  z-index: 1;
 }
 
 .team-member-photo img {
@@ -1908,6 +1914,16 @@ ul {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.team-member-meta {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 0;
 }
 
 .team-member-card h3 {
@@ -1922,6 +1938,58 @@ ul {
   font-size: 0.85rem;
   color: var(--color-text-light);
   letter-spacing: 0.02em;
+}
+
+.team-member-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px 22px;
+  /* background: #000000; */
+  background: #2F643F;
+  color: #ffffff;
+  text-align: center;
+  transform: translateY(100%);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.team-member-overlay h3 {
+  color: #ffffff;
+  margin-bottom: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.team-member-overlay .team-member-role {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.team-member-overlay .team-member-bio {
+  margin: 10px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 28ch;
+}
+
+.team-member-card:has(.team-member-meta:hover) .team-member-overlay,
+.team-member-card:has(.team-member-overlay:hover) .team-member-overlay {
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 /* ============================================
