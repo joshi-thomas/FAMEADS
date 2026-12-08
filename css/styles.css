@@ -2036,8 +2036,8 @@ body:has(.page-hero--contact) main {
   pointer-events: none;
 }
 
-.page-hero--contact:hover .contact-map iframe,
-.page-hero--contact:focus-within .contact-map iframe {
+/* Class-driven so BFCache / Back restore can reset grayscale reliably */
+.page-hero--contact.is-map-live .contact-map iframe {
   filter: grayscale(0);
   pointer-events: auto;
 }

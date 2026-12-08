@@ -11,6 +11,12 @@ document.addEventListener('DOMContentLoaded', () => {
   initConsultationModal();
   initWhatsAppChat();
   initBackToTop();
+  initContactMapFilter();
+});
+
+/* Re-apply map grayscale after Back/Forward (incl. BFCache) */
+window.addEventListener('pageshow', () => {
+  restoreContactMapGrayscale();
 });
 
 /* ---- Mobile Navigation Toggle ---- */
@@ -488,4 +494,60 @@ function initScrollReveal() {
       el.classList.add('is-visible');
     }
   });
+}
+
+/* ---- Contact map grayscale + BFCache restore ---- */
+function restoreContactMapGrayscale() {
+  const hero = document.querySelector('.page-hero--contact');
+  const iframe = document.querySelector('.page-hero--contact .contact-map iframe');
+  if (!hero || !iframe) return;
+
+  hero.classList.remove('is-map-live');
+
+  try {
+    iframe.blur();
+    if (document.activeElement === iframe) {
+      document.body.setAttribute('tabindex', '-1');
+      document.body.focus({ preventScroll: true });
+      document.body.removeAttribute('tabindex');
+    }
+  } catch (_) {
+    /* ignore focus errors */
+  }
+
+  /* Snap grayscale back after BFCache / Back without waiting on transition */
+  iframe.style.setProperty('transition', 'none');
+  iframe.style.setProperty('filter', 'grayscale(1)');
+  void iframe.offsetWidth;
+  iframe.style.removeProperty('filter');
+  iframe.style.removeProperty('transition');
+
+  requestAnimationFrame(() => {
+    if (hero.matches(':hover')) {
+      hero.classList.add('is-map-live');
+    }
+  });
+}
+
+function initContactMapFilter() {
+  const hero = document.querySelector('.page-hero--contact');
+  if (!hero || hero.dataset.mapFilterBound === 'true') return;
+
+  hero.dataset.mapFilterBound = 'true';
+
+  hero.addEventListener('mouseenter', () => {
+    hero.classList.add('is-map-live');
+  });
+
+  hero.addEventListener('mouseleave', () => {
+    hero.classList.remove('is-map-live');
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      restoreContactMapGrayscale();
+    }
+  });
+
+  restoreContactMapGrayscale();
 }
