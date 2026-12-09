@@ -1871,16 +1871,88 @@ ul {
 
 /* ---- Team Members ---- */
 .team_members {
-  padding: 80px 0;
-  background: var(--color-off-white);
+  padding: clamp(72px, 10vw, 110px) 0;
+  background: var(--color-white);
+}
+
+.team-members-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.35fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+}
+
+.team_members .team-members-intro {
+  text-align: left;
+  margin-bottom: 0;
+}
+
+.team-members-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-family: var(--font-subheading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-black);
+}
+
+.team-members-eyebrow::after {
+  content: '';
+  display: block;
+  width: 42px;
+  height: 1px;
+  background: var(--color-black);
+  flex-shrink: 0;
+}
+
+.team_members .team-members-intro h2 {
+  font-family: var(--font-headline);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  color: var(--color-black);
+}
+
+.team_members .team-members-intro > p:not(.team-members-eyebrow) {
+  max-width: 34ch;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-text-light);
+}
+
+.team_members .team-members-intro .divider {
+  width: 72px;
+  height: 1px;
+  margin: 28px 0 0;
+  background: var(--color-black);
+  position: relative;
+}
+
+.team_members .team-members-intro .divider::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-black);
+  transform: translate(-50%, -50%);
 }
 
 .team-members-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 260px));
-  gap: 28px;
-  margin-top: 40px;
-  justify-content: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 28px);
+  margin-top: 0;
+  justify-content: stretch;
   justify-items: stretch;
 }
 
@@ -1889,23 +1961,25 @@ ul {
   display: flex;
   flex-direction: column;
   background: var(--color-white);
-  border: 1px solid var(--color-light-gray);
-  padding: 0 0 28px;
+  border: none;
+  border-radius: 16px;
+  padding: 0 0 26px;
   text-align: center;
   overflow: hidden;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.08);
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
 .team-member-card:hover {
   transform: translateY(-6px);
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
 }
 
 .team-member-photo {
   width: 100%;
   aspect-ratio: 1 / 1.05;
-  margin-bottom: 20px;
-  border-radius: 0;
+  margin-bottom: 18px;
+  border-radius: 16px 16px 0 0;
   overflow: hidden;
   position: relative;
   z-index: 1;
@@ -1927,21 +2001,24 @@ ul {
   flex-direction: column;
   justify-content: flex-start;
   min-height: 0;
-  padding: 0 20px;
+  padding: 0 18px;
 }
 
 .team-member-card h3 {
-  font-family: var(--font-subheading);
-  font-size: 1.05rem;
+  font-family: var(--font-headline);
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
   font-weight: 600;
   color: var(--color-black);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .team-member-role {
-  font-size: 0.85rem;
-  color: var(--color-text-light);
-  letter-spacing: 0.02em;
+  font-family: var(--font-subheading);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #8a8a8a;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .team-member-overlay {
@@ -2857,9 +2934,13 @@ body.consultation-modal-open {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .team-members-layout {
+    grid-template-columns: minmax(200px, 0.8fr) minmax(0, 1.4fr);
+    gap: 28px;
+  }
+
   .team-members-grid {
-    grid-template-columns: repeat(2, minmax(0, 240px));
-    justify-content: center;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .service-detail-grid {
@@ -3054,8 +3135,31 @@ body.consultation-modal-open {
     grid-template-columns: 1fr;
   }
 
+  .team-members-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .team_members .team-members-intro {
+    text-align: center;
+  }
+
+  .team-members-eyebrow {
+    justify-content: center;
+  }
+
+  .team_members .team-members-intro > p:not(.team-members-eyebrow) {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .team_members .team-members-intro .divider {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
   .team-members-grid {
-    grid-template-columns: minmax(0, 260px);
+    grid-template-columns: minmax(0, 320px);
     justify-content: center;
     margin-left: auto;
     margin-right: auto;
