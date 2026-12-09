@@ -1910,7 +1910,8 @@ ul {
 }
 
 .team_members .team-members-intro h2 {
-  font-family: var(--font-headline);
+  font-family: var(--font-subheading);
+  /* font-family: var(--font-headline); */
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 600;
   line-height: 1.15;
@@ -1949,10 +1950,10 @@ ul {
 
 .team-members-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 270px));
   gap: clamp(16px, 2.5vw, 28px);
   margin-top: 0;
-  justify-content: stretch;
+  justify-content: end;
   justify-items: stretch;
 }
 
@@ -1962,7 +1963,7 @@ ul {
   flex-direction: column;
   background: var(--color-white);
   border: none;
-  border-radius: 16px;
+  /* border-radius: 16px; */
   padding: 0 0 26px;
   text-align: center;
   overflow: hidden;
@@ -1977,9 +1978,9 @@ ul {
 
 .team-member-photo {
   width: 100%;
-  aspect-ratio: 1 / 1.05;
+  aspect-ratio: 1 / 0.95;
   margin-bottom: 18px;
-  border-radius: 16px 16px 0 0;
+  /* border-radius: 16px 16px 0 0; */
   overflow: hidden;
   position: relative;
   z-index: 1;
@@ -2940,7 +2941,8 @@ body.consultation-modal-open {
   }
 
   .team-members-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 220px));
+    justify-content: center;
   }
 
   .service-detail-grid {
