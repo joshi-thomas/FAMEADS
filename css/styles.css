@@ -1906,6 +1906,18 @@ ul {
   transition-delay: 0.12s;
 }
 
+/* Hides hero copy until GSAP plays its intro (released by js/scroll-animations.js) */
+.fa-preload .hero-content > *,
+.fa-preload .page-hero:not(.page-hero--contact) .container > *,
+.fa-preload main :is(.section-header, .banner-lead, .banner-section, .service-card, .bento-item,
+  .blog-card, .service-detail, .contact-info, .contact-form, .process-step, .about-content,
+  .about-content-image, .chronicle-intro, .chronicle-pillar, .odyssey-layout,
+  .chronicles-close-grid, .portfolio-grid > *, .blog-grid > *, .team-member-card),
+.fa-preload .footer-col,
+.fa-preload .footer-bottom {
+  opacity: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   .reveal,

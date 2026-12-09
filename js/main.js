@@ -474,6 +474,16 @@ function initScrollReveal() {
     return;
   }
 
+  let observed = Array.from(elements);
+
+  /* #about-preview keeps its own CSS reveal choreography */
+  if (window.FameadsScroll && window.FameadsScroll.enabled) {
+    const gsapTargets = observed.filter((el) => !el.closest('#about-preview'));
+    window.FameadsScroll.reveal(gsapTargets);
+    observed = observed.filter((el) => el.closest('#about-preview'));
+    if (!observed.length) return;
+  }
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -487,7 +497,7 @@ function initScrollReveal() {
     { threshold: 0.14, rootMargin: '0px 0px -8% 0px' }
   );
 
-  elements.forEach((el) => {
+  observed.forEach((el) => {
     observer.observe(el);
     const rect = el.getBoundingClientRect();
     if (rect.top < window.innerHeight * 0.92 && rect.bottom > 40) {
