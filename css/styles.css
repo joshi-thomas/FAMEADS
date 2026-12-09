@@ -582,7 +582,7 @@ ul {
   border-radius: 4px;
   overflow: hidden;
   aspect-ratio: 4/3;
-  box-shadow: var(--shadow-card);
+  /* box-shadow: var(--shadow-card); */
 }
 
 .about-home-why {
@@ -2113,7 +2113,7 @@ ul {
   border-radius: 4px;
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  box-shadow: var(--shadow-card);
+  /* box-shadow: var(--shadow-card); */
 }
 
 .service-detail ul {
