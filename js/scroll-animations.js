@@ -27,6 +27,7 @@
     '.service-card, .blog-card, .process-step, .chronicle-pillar, .team-member-card, .footer-col, .blog-grid > *';
   const MEDIA_SELECTOR =
     '.about-content-image, .chronicle-media, .bento-item, .portfolio-grid > *';
+  const CURTAIN_SELECTOR = '.media-curtain';
   const isMobile = window.matchMedia('(max-width: 768px)').matches;
   const DIST = isMobile ? 0.6 : 1;
 
@@ -73,17 +74,40 @@
       onStart: () => freeze(el),
     });
 
-    const constants = constantsFor(el);
-    tl.fromTo(el, { opacity: 0, ...offsetsFor(el), ...constants }, {
-      opacity: 1,
-      x: 0,
-      y: 0,
-      rotation: 0,
-      rotationX: 0,
-      scale: 1,
-      ...constants,
-      clearProps: 'opacity,transform,transformOrigin,transition',
-    });
+    const isCurtain = el.matches(CURTAIN_SELECTOR);
+    if (isCurtain) {
+      /* Curtain wipe from the bottom edge while the image rises and settles behind it */
+      tl.fromTo(el, { clipPath: 'inset(100% 0% 0% 0%)' }, {
+        clipPath: 'inset(0% 0% 0% 0%)',
+        duration: 1.3,
+        ease: 'power4.inOut',
+        clearProps: 'clipPath,transition',
+      }, 0);
+      const img = el.querySelector('img');
+      if (img) {
+        /* The img has its own CSS transform transition (hover zoom); disable it during the tween */
+        tl.fromTo(img, { yPercent: 10, scale: 1.3, transition: 'none' }, {
+          yPercent: 0,
+          scale: 1,
+          transition: 'none',
+          duration: 1.7,
+          ease: 'power3.out',
+          clearProps: 'transform,transition',
+        }, 0);
+      }
+    } else {
+      const constants = constantsFor(el);
+      tl.fromTo(el, { opacity: 0, ...offsetsFor(el), ...constants }, {
+        opacity: 1,
+        x: 0,
+        y: 0,
+        rotation: 0,
+        rotationX: 0,
+        scale: 1,
+        ...constants,
+        clearProps: 'opacity,transform,transformOrigin,transition',
+      });
+    }
 
     if (el.matches('.section-header')) {
       const parts = Array.from(el.children).filter((c) => !c.classList.contains('divider'));
@@ -108,7 +132,7 @@
       }
     }
 
-    if (el.matches(MEDIA_SELECTOR)) {
+    if (!isCurtain && el.matches(MEDIA_SELECTOR)) {
       tl.from(el, {
         clipPath: 'inset(18% 10% 18% 10%)',
         duration: 1.4,
