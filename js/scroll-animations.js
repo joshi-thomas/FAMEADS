@@ -34,10 +34,15 @@
   let introIndex = 0;
   const nextIntroDelay = () => 0.35 + Math.min(introIndex++, 8) * 0.12;
 
+  /* Perspective and origin must stay fixed for the whole tween: animating perspective toward "none"
+     exaggerates the trapezium mid-tween and then snaps it flat */
+  const constantsFor = (el) =>
+    el.matches(CARD_SELECTOR) ? { transformPerspective: 900, transformOrigin: '50% 100%' } : {};
+
   const offsetsFor = (el) => {
     const cl = el.classList;
     if (el.matches(CARD_SELECTOR)) {
-      return { y: 90 * DIST, scale: 0.92, rotationX: isMobile ? 0 : 14, transformPerspective: 900, transformOrigin: '50% 100%' };
+      return { y: 90 * DIST, scale: 0.92, rotationX: isMobile ? 0 : 14 };
     }
     if (cl.contains('reveal-left')) return { x: -110 * DIST, rotation: -1.5 };
     if (cl.contains('reveal-right')) return { x: 110 * DIST, rotation: 1.5 };
@@ -68,9 +73,15 @@
       onStart: () => freeze(el),
     });
 
-    tl.from(el, {
-      opacity: 0,
-      ...offsetsFor(el),
+    const constants = constantsFor(el);
+    tl.fromTo(el, { opacity: 0, ...offsetsFor(el), ...constants }, {
+      opacity: 1,
+      x: 0,
+      y: 0,
+      rotation: 0,
+      rotationX: 0,
+      scale: 1,
+      ...constants,
       clearProps: 'opacity,transform,transformOrigin,transition',
     });
 
