@@ -164,6 +164,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: clip;
 }
 
 body {
@@ -352,9 +353,11 @@ ul {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
 }
 
 .navbar-logo {
+  flex-shrink: 0;
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--color-black);
@@ -554,6 +557,7 @@ ul {
    ============================================ */
 .about-home {
   background: var(--color-white);
+  overflow-x: clip;
 }
 
 .about-home-grid {
