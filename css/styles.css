@@ -1085,10 +1085,8 @@ ul {
    Portfolio Bento Grid
    ============================================ */
 .portfolio-bento {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  align-items: start;
-  gap: 16px;
+  column-count: 3;
+  column-gap: 16px;
 }
 
 .bento-item {
@@ -1096,6 +1094,8 @@ ul {
   overflow: hidden;
   border-radius: 4px;
   cursor: pointer;
+  break-inside: avoid;
+  margin-bottom: 16px;
 }
 
 .bento-item img {
@@ -3090,7 +3090,7 @@ body.consultation-modal-open {
   }
 
   .portfolio-bento {
-    grid-template-columns: repeat(2, 1fr);
+    column-count: 2;
   }
 
   .blog-grid {
@@ -3290,7 +3290,7 @@ body.consultation-modal-open {
   }
 
   .portfolio-bento {
-    grid-template-columns: 1fr;
+    column-count: 1;
   }
 
   .footer-grid {
