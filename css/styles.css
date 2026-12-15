@@ -2358,7 +2358,7 @@ body:has(.page-hero--contact) main {
 }
 
 .contact-info h2 {
-  font-family: var(--font-numbers), 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-family: var(--font-subheading);
   font-size: clamp(1.7rem, 2.7vw, 2.45rem);
   font-weight: 500;
   line-height: 1.12;
@@ -2436,7 +2436,7 @@ body:has(.page-hero--contact) main {
   display: flex;
   align-items: center;
   gap: 14px;
-  font-family: var(--font-numbers), 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-family: var(--font-subheading);
   font-size: clamp(1.25rem, 1.8vw, 1.5rem);
   font-weight: 600;
   line-height: 1.18;
