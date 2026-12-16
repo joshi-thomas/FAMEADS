@@ -426,9 +426,9 @@ function prepareScrollRevealTargets() {
     { selector: '.about-home-why', type: 'reveal-up' },
     { selector: '.banner-lead', type: 'reveal-fade' },
     { selector: '.banner-section', type: 'reveal-up' },
-    { selector: '.service-card', type: 'reveal-up', stagger: true },
+    { selector: '.service-card', type: 'reveal-up', stagger: true, rowStagger: true },
     { selector: '.bento-item', type: 'reveal-zoom', stagger: true },
-    { selector: '.blog-card', type: 'reveal-up', stagger: true },
+    { selector: '.blog-card', type: 'reveal-up', stagger: true, rowStagger: true },
     { selector: '.service-detail', type: 'reveal-up', stagger: true },
     { selector: '.contact-info', type: 'reveal-left' },
     { selector: '.contact-form', type: 'reveal-right' },
@@ -439,12 +439,12 @@ function prepareScrollRevealTargets() {
     { selector: '.chronicle-pillar', type: 'reveal-up', stagger: true },
     { selector: '.odyssey-layout', type: 'reveal-up' },
     { selector: '.chronicles-close-grid', type: 'reveal-up' },
-    { selector: '.portfolio-grid > *', type: 'reveal-zoom', stagger: true },
-    { selector: '.blog-grid > *', type: 'reveal-up', stagger: true },
+    { selector: '.portfolio-grid > *', type: 'reveal-zoom', stagger: true, rowStagger: true },
+    { selector: '.blog-grid > *', type: 'reveal-up', stagger: true, rowStagger: true },
     { selector: '.footer-col', type: 'reveal-up', stagger: true },
   ];
 
-  autoTargets.forEach(({ selector, type, stagger }) => {
+  autoTargets.forEach(({ selector, type, stagger, rowStagger }) => {
     const nodes = document.querySelectorAll(selector);
     nodes.forEach((el, index) => {
       if (el.closest('.navbar, .consultation-modal, .wa-widget, .back-to-top, .page-hero')) {
@@ -454,12 +454,32 @@ function prepareScrollRevealTargets() {
       el.classList.add('reveal');
       if (type) el.classList.add(type);
 
-      if (stagger) {
+      if (rowStagger) {
+        el.dataset.rowStagger = '';
+        setRowStaggerDelay(el);
+      } else if (stagger) {
         const delayClass = `reveal-delay-${(index % 5) + 1}`;
         el.classList.add(delayClass);
       }
     });
   });
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      document.querySelectorAll('[data-row-stagger]').forEach(setRowStaggerDelay);
+    }, 150);
+  });
+}
+
+/* Stagger by column so each grid row reveals left to right, whatever the column count */
+function setRowStaggerDelay(el) {
+  const parent = el.parentElement;
+  const columns = getComputedStyle(parent).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
+  const position = Array.prototype.indexOf.call(parent.children, el) % columns;
+  el.className = el.className.replace(/\s*reveal-delay-\d/g, '');
+  el.classList.add(`reveal-delay-${Math.min(position, 4) + 1}`);
 }
 
 function initScrollReveal() {

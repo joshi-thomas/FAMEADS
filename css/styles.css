@@ -699,25 +699,30 @@ ul {
 #about-preview .about-home-why.reveal h3,
 #about-preview .about-home-why.reveal ul li {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, 36px, 0);
+  filter: blur(6px);
   transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 #about-preview .about-home-why.reveal.is-visible h3,
 #about-preview .about-home-why.reveal.is-visible ul li {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+  filter: blur(0);
 }
 
+/* 0.16s between starts — faster sequence, still staggered in order */
 #about-preview .about-home-why.reveal.is-visible h3 { transition-delay: 0.06s; }
 #about-preview .about-home-why.reveal.is-visible ul li:nth-child(1) { transition-delay: 0.12s; }
-#about-preview .about-home-why.reveal.is-visible ul li:nth-child(2) { transition-delay: 0.18s; }
-#about-preview .about-home-why.reveal.is-visible ul li:nth-child(3) { transition-delay: 0.24s; }
-#about-preview .about-home-why.reveal.is-visible ul li:nth-child(4) { transition-delay: 0.3s; }
-#about-preview .about-home-why.reveal.is-visible ul li:nth-child(5) { transition-delay: 0.36s; }
-#about-preview .about-home-why.reveal.is-visible ul li:nth-child(6) { transition-delay: 0.42s; }
+#about-preview .about-home-why.reveal.is-visible ul li:nth-child(2) { transition-delay: 0.28s; }
+#about-preview .about-home-why.reveal.is-visible ul li:nth-child(3) { transition-delay: 0.44s; }
+#about-preview .about-home-why.reveal.is-visible ul li:nth-child(4) { transition-delay: 0.6s; }
+#about-preview .about-home-why.reveal.is-visible ul li:nth-child(5) { transition-delay: 0.76s; }
+#about-preview .about-home-why.reveal.is-visible ul li:nth-child(6) { transition-delay: 0.92s; }
+#about-preview .about-home-why.reveal.is-visible ul li:nth-child(7) { transition-delay: 1.08s; }
 
 @media (prefers-reduced-motion: reduce) {
   #about-preview .about-home-text.reveal > *,
@@ -725,6 +730,7 @@ ul {
   #about-preview .about-home-why.reveal ul li {
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
     transition: none !important;
   }
 }

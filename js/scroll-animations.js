@@ -155,7 +155,6 @@
       return;
     }
 
-    const delay = staggerDelay !== undefined ? staggerDelay : delayFor(el);
     let pending = null;
     ScrollTrigger.create({
       /* footer-bottom sits at the page end, so its own offset start can be unreachable */
@@ -163,6 +162,8 @@
       start: START,
       onEnter: () => {
         freeze(el);
+        /* Read at entry time: row-staggered delay classes are updated when the column count changes */
+        const delay = staggerDelay !== undefined ? staggerDelay : delayFor(el);
         pending = gsap.delayedCall(delay, () => tl.play());
       },
       onLeaveBack: () => {
