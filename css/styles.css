@@ -2364,7 +2364,8 @@ body:has(.page-hero--contact) main {
 }
 
 .contact-info h2 {
-  font-family: var(--font-subheading);
+  /* font-family: var(--font-subheading); */
+  font-family: var(--font-headline);
   font-size: clamp(1.7rem, 2.7vw, 2.45rem);
   font-weight: 500;
   line-height: 1.12;
